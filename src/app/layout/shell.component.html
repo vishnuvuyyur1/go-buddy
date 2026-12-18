@@ -1,0 +1,103 @@
+<header class="header">
+  <div class="container header-inner">
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <span class="logo-mark">V</span>
+      <span class="logo-text">{{ lang.t('site.name') }}</span>
+    </a>
+
+    <nav class="nav" [class.open]="menuOpen()">
+      @for (item of navItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          (click)="closeMenu()"
+        >
+          {{ lang.t(item.key) }}
+        </a>
+      }
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button
+            type="button"
+            [class.active]="lang.lang() === 'pl'"
+            (click)="setLang('pl')"
+          >PL</button>
+          <button
+            type="button"
+            [class.active]="lang.lang() === 'en'"
+            (click)="setLang('en')"
+          >EN</button>
+        </div>
+        <a class="btn btn-primary nav-book" [href]="site.whatsapp" target="_blank" rel="noopener">
+          {{ lang.t('nav.book') }}
+        </a>
+      </div>
+    </nav>
+
+    <div class="header-right">
+      <div class="lang-switch desktop-only">
+        <button
+          type="button"
+          [class.active]="lang.lang() === 'pl'"
+          (click)="setLang('pl')"
+        >PL</button>
+        <button
+          type="button"
+          [class.active]="lang.lang() === 'en'"
+          (click)="setLang('en')"
+        >EN</button>
+      </div>
+      <a class="btn btn-primary desktop-only" [href]="site.whatsapp" target="_blank" rel="noopener">
+        {{ lang.t('nav.book') }}
+      </a>
+      <button class="burger" type="button" (click)="toggleMenu()" [attr.aria-label]="lang.t('nav.menu')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <a routerLink="/" class="logo">
+        <span class="logo-mark">V</span>
+        <span class="logo-text">{{ lang.t('site.name') }}</span>
+      </a>
+      <p class="footer-tagline">{{ lang.t('footer.tagline') }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ lang.t('footer.page') }}</h4>
+      <a routerLink="/">{{ lang.t('nav.home') }}</a>
+      <a routerLink="/o-nas">{{ lang.t('nav.about') }}</a>
+      <a routerLink="/oferta">{{ lang.t('nav.offer') }}</a>
+      <a routerLink="/grafik">{{ lang.t('nav.schedule') }}</a>
+      <a routerLink="/aniolki">{{ lang.t('nav.angels') }}</a>
+      <a routerLink="/praca">{{ lang.t('nav.jobs') }}</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ lang.t('footer.contact') }}</h4>
+      <p>{{ site.address }}</p>
+      <p>{{ site.postalCode }} {{ site.city }}, {{ lang.lang() === 'pl' ? 'Polska' : 'Poland' }}</p>
+      <a [href]="'tel:' + site.phoneRaw">{{ site.phoneDisplay }}</a>
+      <p>{{ lang.t('home.loc.hours') }}: {{ site.hours }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ lang.t('footer.documents') }}</h4>
+      <a routerLink="/dokumenty/polityka-prywatnosci">{{ lang.t('footer.privacy') }}</a>
+      <a routerLink="/dokumenty/regulamin">{{ lang.t('footer.terms') }}</a>
+      <a [href]="site.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ year }} {{ lang.t('site.name') }}. {{ lang.t('footer.rights') }}</p>
+  </div>
+</footer>

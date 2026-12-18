@@ -1,0 +1,9 @@
+.legal {
+  max-width: 720px;
+}
+
+.legal-text {
+  color: var(--color-muted);
+  line-height: 1.85;
+  margin-top: 1.4rem;
+}

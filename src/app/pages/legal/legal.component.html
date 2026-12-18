@@ -1,0 +1,11 @@
+<section class="section">
+  <div class="container legal">
+    <h1 class="section-title">{{ lang.t(titleKey()) }}</h1>
+    @for (p of paragraphs(); track p) {
+      <p class="legal-text">{{ p }}</p>
+    }
+    <a routerLink="/" class="btn btn-ghost" style="margin-top: 2rem">
+      {{ lang.t('legal.back') }}
+    </a>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{{ lang.t('schedule.kicker') }}</span>
+      <h1 class="section-title">{{ lang.t('schedule.title') }}</h1>
+      <p class="section-sub">{{ lang.t('schedule.subtitle') }}</p>
+    </div>
+
+    <div class="schedule-wrap">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th class="angel-col">Aniołki</th>
+            @for (d of days(); track d.index) {
+              <th [class.today-col]="d.isToday">
+                {{ d.label }}
+                @if (d.isToday) {
+                  <span class="today-badge">{{ lang.t('schedule.today') }}</span>
+                }
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (angel of angels; track angel.id) {
+            <tr>
+              <td class="angel-col">
+                <a [routerLink]="['/aniolki', angel.id]" class="angel-link">
+                  <span class="angel-avatar" [style.background]="angel.photo"></span>
+                  {{ angel.name }}
+                </a>
+              </td>
+              @for (d of days(); track d.index) {
+                <td [class.today-col]="d.isToday">
+                  @if (shiftFor(angel.id, d.index); as shift) {
+                    <span class="shift">
+                      {{ shift.start }}–{{ shift.end }}
+                    </span>
+                  } @else {
+                    <span class="off">{{ lang.t('schedule.off') }}</span>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

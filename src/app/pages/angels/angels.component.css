@@ -1,0 +1,82 @@
+.angel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.75rem;
+}
+
+.angel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.angel-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 163, 115, 0.45);
+}
+
+.angel-info {
+  padding: 1.1rem 1.25rem 1.4rem;
+}
+
+.angel-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.angel-name-row h3 {
+  font-size: 1.5rem;
+}
+
+.angel-age {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.angel-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  margin: 0.45rem 0 0.7rem;
+}
+
+.angel-meta.off {
+  color: rgba(168, 152, 159, 0.5);
+}
+
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7ddba3;
+}
+
+.badge-live .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.angel-link {
+  color: var(--color-gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+}

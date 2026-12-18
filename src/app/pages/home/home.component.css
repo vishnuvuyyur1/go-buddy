@@ -1,0 +1,234 @@
+.hero {
+  position: relative;
+  min-height: 88dvh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 0 5rem;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(183, 110, 121, 0.16), transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(212, 163, 115, 0.1), transparent 50%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  font-weight: 500;
+  margin: 1.2rem 0 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  max-width: 56ch;
+  color: var(--color-muted);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.4rem;
+  flex-wrap: wrap;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+.section-alt {
+  background: var(--bg-soft);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+/* Angel cards */
+.angel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.angel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.angel-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 163, 115, 0.45);
+}
+
+.angel-info {
+  padding: 1.1rem 1.25rem 1.4rem;
+}
+
+.angel-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.angel-name-row h3 {
+  font-size: 1.4rem;
+}
+
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7ddba3;
+}
+
+.badge-live .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.angel-meta {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.angel-link {
+  color: var(--color-gold);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Features */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: rgba(27, 20, 32, 0.6);
+  transition: border-color 0.3s;
+}
+
+.feature-card:hover {
+  border-color: rgba(212, 163, 115, 0.4);
+}
+
+.feature-icon {
+  display: inline-block;
+  color: var(--color-gold);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.feature-card p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+/* Location */
+.loc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.loc-list {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 2.2rem;
+}
+
+.loc-item h4 {
+  color: var(--color-gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.loc-item p {
+  color: var(--color-cream);
+  font-size: 1rem;
+}
+
+.loc-item small {
+  color: var(--color-muted);
+}
+
+.loc-link {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.loc-link:hover {
+  text-decoration: underline;
+}
+
+.loc-map {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  aspect-ratio: 4 / 3.4;
+}
+
+.loc-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.4) invert(0.92) contrast(0.9);
+}
+
+@media (max-width: 860px) {
+  .loc-grid {
+    grid-template-columns: 1fr;
+  }
+}

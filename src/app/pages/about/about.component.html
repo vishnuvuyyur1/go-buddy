@@ -1,0 +1,29 @@
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-visual" aria-hidden="true">
+      <span>V</span>
+    </div>
+    <div>
+      <span class="kicker">{{ lang.t('about.kicker') }}</span>
+      <h1 class="section-title">{{ lang.t('about.title') }}</h1>
+      <p class="about-text">{{ lang.t('about.p1') }}</p>
+      <p class="about-text">{{ lang.t('about.p2') }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ lang.t('about.values.t') }}</h2>
+    </div>
+    <div class="value-grid">
+      @for (v of values; track v) {
+        <div class="value-card">
+          <span class="value-dot"></span>
+          <p>{{ lang.t(v) }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

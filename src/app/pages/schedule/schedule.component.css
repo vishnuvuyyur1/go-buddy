@@ -1,0 +1,87 @@
+.schedule-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: rgba(27, 20, 32, 0.4);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 1rem 0.9rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 163, 115, 0.08);
+  font-size: 0.88rem;
+}
+
+.schedule-table thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 1.4rem;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.angel-col {
+  text-align: left !important;
+  min-width: 170px;
+}
+
+.angel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--color-cream);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.angel-link:hover {
+  color: var(--color-gold);
+}
+
+.angel-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.today-col {
+  background: rgba(212, 163, 115, 0.07);
+}
+
+.today-badge {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--color-gold);
+  margin-top: 0.25rem;
+}
+
+.shift {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(125, 219, 163, 0.1);
+  color: #9be3b4;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.off {
+  color: rgba(168, 152, 159, 0.4);
+  font-size: 0.78rem;
+}

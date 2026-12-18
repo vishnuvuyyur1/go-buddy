@@ -1,0 +1,41 @@
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{{ lang.t('offer.kicker') }}</span>
+      <h1 class="section-title">{{ lang.t('offer.title') }}</h1>
+      <p class="section-sub">{{ lang.t('offer.subtitle') }}</p>
+    </div>
+
+    <div class="service-list">
+      @for (s of services; track s.name.pl; let i = $index) {
+        <div class="service-row">
+          <div class="service-num">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</div>
+          <div class="service-main">
+            <h3>{{ field(s, 'name') }}</h3>
+            <p>{{ field(s, 'desc') }}</p>
+          </div>
+          <div class="service-meta">
+            <span class="service-duration">{{ s.duration }} {{ lang.t('offer.duration') }}</span>
+            <span class="service-price">{{ s.price }} zł</span>
+          </div>
+          <a class="btn btn-ghost service-book" [href]="site.whatsapp" target="_blank" rel="noopener">
+            {{ lang.t('offer.book') }}
+          </a>
+        </div>
+      }
+    </div>
+
+    <div class="addons">
+      <h2 class="addons-title">{{ lang.t('offer.addons.t') }}</h2>
+      <p class="section-sub">{{ lang.t('offer.addons.s') }}</p>
+      <div class="addon-grid">
+        @for (a of addons; track a.pl) {
+          <div class="addon-card">
+            <span>{{ addonName(a) }}</span>
+            <strong>{{ a.price === 0 ? '—' : a.price + ' zł' }}</strong>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

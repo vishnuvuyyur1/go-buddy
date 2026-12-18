@@ -1,0 +1,35 @@
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{{ lang.t('jobs.kicker') }}</span>
+      <h1 class="section-title">{{ lang.t('jobs.title') }}</h1>
+      <p class="section-sub">{{ lang.t('jobs.subtitle') }}</p>
+    </div>
+
+    <div class="jobs-grid">
+      <div class="job-card">
+        <h2>{{ lang.t('jobs.perks.t') }}</h2>
+        <ul>
+          @for (p of perks; track p) {
+            <li>{{ lang.t(p) }}</li>
+          }
+        </ul>
+      </div>
+      <div class="job-card">
+        <h2>{{ lang.t('jobs.req.t') }}</h2>
+        <ul>
+          @for (r of reqs; track r) {
+            <li>{{ lang.t(r) }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="jobs-cta">
+      <p class="jobs-note">{{ lang.t('jobs.note') }}</p>
+      <a class="btn btn-primary" [href]="site.whatsapp" target="_blank" rel="noopener">
+        {{ lang.t('jobs.apply') }}
+      </a>
+    </div>
+  </div>
+</section>

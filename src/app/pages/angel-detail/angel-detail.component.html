@@ -1,0 +1,53 @@
+<section class="section">
+  <div class="container">
+    <a routerLink="/aniolki" class="back-link">← {{ lang.t('angels.back') }}</a>
+
+    @if (angel(); as a) {
+      <div class="detail-grid">
+        <div class="angel-visual detail-visual" [style.background]="a.photo" [attr.data-initials]="a.name[0] + a.name[a.name.length - 1]"></div>
+
+        <div>
+          <span class="kicker">{{ lang.t('angels.kicker') }}</span>
+          <h1 class="detail-name">{{ a.name }} <span class="detail-age">{{ a.age }} {{ lang.t('angels.age') }}</span></h1>
+
+          @if (a.shift) {
+            <p class="now-line">
+              <span class="badge-live"><span class="dot"></span>{{ lang.t('angels.now') }}</span>
+              {{ a.shift.start }}–{{ a.shift.end }} {{ lang.t('angels.hours') }}
+            </p>
+          } @else {
+            <p class="now-line off">{{ lang.t('schedule.off') }}</p>
+          }
+
+          <h3 class="block-title">{{ lang.t('angels.about') }}</h3>
+          <p class="detail-text">{{ aboutText(a) }}</p>
+
+          <h3 class="block-title">{{ lang.t('angels.services') }}</h3>
+          <div class="spec-list">
+            @for (s of specs(a); track s) {
+              <span class="spec-chip">{{ s }}</span>
+            }
+          </div>
+
+          <h3 class="block-title">{{ lang.t('angels.hours2') }}</h3>
+          <div class="week-shifts">
+            @for (w of weekShifts(a); track w.day) {
+              <div class="week-day" [class.off-day]="!w.shift">
+                <span class="week-day-name">{{ w.day }}</span>
+                <span class="week-day-shift">
+                  {{ w.shift ? w.shift.start + '–' + w.shift.end : lang.t('schedule.off') }}
+                </span>
+              </div>
+            }
+          </div>
+
+          <a class="btn btn-primary" style="margin-top: 2rem" [href]="site.whatsapp" target="_blank" rel="noopener">
+            {{ lang.t('angels.book') }}
+          </a>
+        </div>
+      </div>
+    } @else {
+      <p class="not-found">{{ lang.t('schedule.off') }}</p>
+    }
+  </div>
+</section>

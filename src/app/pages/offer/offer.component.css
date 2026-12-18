@@ -1,0 +1,112 @@
+.service-list {
+  border-top: 1px solid var(--color-line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: background 0.25s;
+}
+
+.service-row:hover {
+  background: rgba(212, 163, 115, 0.04);
+}
+
+.service-num {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--color-gold);
+  opacity: 0.7;
+}
+
+.service-main h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.service-main p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  max-width: 52ch;
+}
+
+.service-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.service-duration {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.service-price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+}
+
+.service-book {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.72rem;
+}
+
+.addons {
+  margin-top: 4.5rem;
+}
+
+.addons-title {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.addon-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: rgba(27, 20, 32, 0.5);
+}
+
+.addon-card span {
+  font-size: 0.92rem;
+}
+
+.addon-card strong {
+  color: var(--color-gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .service-row {
+    grid-template-columns: 2.2rem 1fr;
+    grid-template-areas:
+      'num main'
+      'num meta'
+      'book book';
+    row-gap: 0.8rem;
+  }
+
+  .service-num { grid-area: num; }
+  .service-main { grid-area: main; }
+  .service-meta { grid-area: meta; flex-direction: row; gap: 1rem; align-items: baseline; }
+  .service-book { grid-area: book; justify-self: start; }
+}

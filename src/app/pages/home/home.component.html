@@ -1,0 +1,125 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="kicker fade-up">{{ lang.t('home.kicker') }}</span>
+    <h1 class="hero-title fade-up" style="animation-delay: 0.1s">
+      {{ lang.t('home.title1') }}<br />
+      <span class="text-gold text-italic">{{ lang.t('home.title2') }}</span>
+    </h1>
+    <p class="hero-sub fade-up" style="animation-delay: 0.2s">{{ lang.t('home.subtitle') }}</p>
+    <div class="hero-actions fade-up" style="animation-delay: 0.3s">
+      <a class="btn btn-primary" [href]="site.whatsapp" target="_blank" rel="noopener">
+        {{ lang.t('home.cta') }}
+      </a>
+      <a class="btn btn-ghost" routerLink="/oferta">{{ lang.t('nav.offer') }}</a>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#dzisiaj">{{ lang.t('home.scroll') }} ↓</a>
+</section>
+
+<!-- Today -->
+<section class="section" id="dzisiaj">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{{ lang.t('home.today.title') }}</span>
+      <h2 class="section-title">{{ lang.t('home.today.title') }}</h2>
+      <p class="section-sub">{{ lang.t('home.today.subtitle') }}</p>
+    </div>
+
+    <div class="angel-grid">
+      @for (angel of workingToday; track angel.id) {
+        <a class="angel-card" [routerLink]="['/aniolki', angel.id]">
+          <div class="angel-visual" [style.background]="angel.photo" [attr.data-initials]="angel.name[0] + angel.name[angel.name.length - 1]"></div>
+          <div class="angel-info">
+            <div class="angel-name-row">
+              <h3>{{ angel.name }}</h3>
+              <span class="badge-live"><span class="dot"></span>{{ lang.t('home.today.now') }}</span>
+            </div>
+            <p class="angel-meta">
+              {{ angel.shift!.start }}–{{ angel.shift!.end }} {{ lang.t('home.today.hours') }} ·
+              {{ angel.age }} {{ lang.t('angels.age') }}
+            </p>
+            <span class="angel-link">{{ lang.t('home.today.view') }} →</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="center" style="margin-top: 2.5rem">
+      <a class="btn btn-ghost" routerLink="/grafik">{{ lang.t('home.today.all') }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="feature-grid">
+      @for (f of features; track f) {
+        <div class="feature-card">
+          <span class="feature-icon">✦</span>
+          <h3>{{ lang.t(f.t) }}</h3>
+          <p>{{ lang.t(f.d) }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Offer teaser -->
+<section class="section">
+  <div class="container offer-teaser">
+    <div>
+      <span class="kicker">{{ lang.t('home.offer.t') }}</span>
+      <h2 class="section-title">{{ lang.t('home.offer.t') }}</h2>
+      <p class="section-sub" style="max-width: 52ch">{{ lang.t('home.offer.d') }}</p>
+      <a class="btn btn-primary" style="margin-top: 1.75rem" routerLink="/oferta">
+        {{ lang.t('home.offer.link') }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="section section-alt">
+  <div class="container loc-grid">
+    <div>
+      <span class="kicker">{{ lang.t('home.loc.kicker') }}</span>
+      <h2 class="section-title">{{ lang.t('home.loc.title') }}</h2>
+      <p class="section-sub">{{ lang.t('home.loc.d') }}</p>
+
+      <div class="loc-list">
+        <div class="loc-item">
+          <h4>{{ lang.t('home.loc.address') }}</h4>
+          <p>{{ site.address }}<br />{{ site.postalCode }} {{ site.city }}</p>
+        </div>
+        <div class="loc-item">
+          <h4>{{ lang.t('home.loc.hours') }}</h4>
+          <p>{{ site.hours }}<br /><small>{{ lang.t('home.loc.hours.v2') }}</small></p>
+        </div>
+        <div class="loc-item">
+          <h4>{{ lang.t('home.loc.contact') }}</h4>
+          <p><a [href]="'tel:' + site.phoneRaw" class="loc-link">{{ site.phoneDisplay }}</a><br />WhatsApp · SMS · {{ lang.lang() === 'pl' ? 'Telefon' : 'Phone' }}</p>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top: 2rem">
+        <a class="btn btn-primary" [href]="site.whatsapp" target="_blank" rel="noopener">
+          {{ lang.t('home.loc.book') }}
+        </a>
+        <a class="btn btn-ghost" [href]="site.mapsUrl" target="_blank" rel="noopener">
+          {{ lang.t('home.loc.route') }}
+        </a>
+      </div>
+    </div>
+
+    <div class="loc-map">
+      <iframe
+        [src]="mapEmbed"
+        title="map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>
