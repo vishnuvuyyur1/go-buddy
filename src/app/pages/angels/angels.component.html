@@ -7,18 +7,18 @@
     </div>
 
     <div class="angel-grid">
-      @for (angel of angels; track angel.id) {
-        <a class="angel-card" [routerLink]="['/aniolki', angel.id]">
+      @for (angel of angels(); track angel.id) {
+        <a class="angel-card" [routerLink]="['/angels', angel.id]">
           <div class="angel-visual" [style.background]="angel.photo" [attr.data-initials]="angel.name[0] + angel.name[angel.name.length - 1]"></div>
           <div class="angel-info">
             <div class="angel-name-row">
               <h3>{{ angel.name }}</h3>
               <span class="angel-age">{{ angel.age }} {{ lang.t('angels.age') }}</span>
             </div>
-            @if (angel.shift) {
+            @if (todayShift(angel.id); as shift) {
               <p class="angel-meta">
                 <span class="badge-live"><span class="dot"></span>{{ lang.t('angels.now') }}</span>
-                · {{ angel.shift.start }}–{{ angel.shift.end }} {{ lang.t('angels.hours') }}
+                · {{ shift.start }}–{{ shift.end }} {{ lang.t('angels.hours') }}
               </p>
             } @else {
               <p class="angel-meta off">{{ lang.t('schedule.off') }}</p>

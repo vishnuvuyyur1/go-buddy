@@ -1,0 +1,232 @@
+<section class="section">
+  <div class="container booking">
+    <div class="section-head">
+      <span class="kicker">{{ lang.t('booking.kicker') }}</span>
+      <h1 class="section-title">{{ lang.t('booking.title') }}</h1>
+      <p class="section-sub">{{ lang.t('booking.subtitle') }}</p>
+    </div>
+
+    @if (!submitted()) {
+    <div class="booking-grid">
+      <div class="booking-steps">
+        <!-- Service -->
+        <div class="step">
+          <h3 class="step-title">{{ lang.t('booking.step.service') }}</h3>
+          <div class="option-list">
+            @for (s of services; track s.name.pl; let i = $index) {
+              <button
+                type="button"
+                class="option"
+                [class.selected]="serviceIdx() === i"
+                (click)="selectService(i)"
+              >
+                <span class="option-name">{{ serviceName(i) }}</span>
+                <span class="option-meta">{{ s.duration }} min · {{ s.price }} zł</span>
+              </button>
+            }
+          </div>
+
+          @if (serviceIdx() !== null) {
+            <div class="duration-block">
+              <span class="duration-label">{{ lang.t('booking.step.duration') }}</span>
+              <div class="duration-row">
+                @for (opt of extOptions; track opt) {
+                  <button
+                    type="button"
+                    class="duration-chip"
+                    [class.selected]="extraMin() === opt"
+                    (click)="selectExtra(opt)"
+                  >
+                    <span class="duration-min">
+                      {{ opt === 0 ? serviceDuration(serviceIdx()!) + ' min' : '+' + opt + ' min' }}
+                    </span>
+                    @if (opt > 0) {
+                      <span class="duration-price">+{{ extPrice(opt) }} zł</span>
+                    }
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Angel -->
+        <div class="step">
+          <h3 class="step-title">{{ lang.t('booking.step.angel') }}</h3>
+          <div class="option-list angel-options">
+            <button
+              type="button"
+              class="option angel-option"
+              [class.selected]="angelId() === null"
+              (click)="selectAngel(null)"
+            >
+              <span class="option-name">{{ lang.t('booking.any') }}</span>
+            </button>
+            @for (a of angels(); track a.id) {
+              <button
+                type="button"
+                class="option angel-option"
+                [class.selected]="angelId() === a.id"
+                (click)="selectAngel(a.id)"
+              >
+                <span class="angel-avatar" [style.background]="a.photo"></span>
+                <span class="option-name">{{ a.name }}{{ a.age ? ', ' + a.age : '' }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Date -->
+        <div class="step">
+          <h3 class="step-title">{{ lang.t('booking.step.date') }}</h3>
+          <input
+            type="date"
+            class="date-input"
+            [min]="minDate"
+            [max]="maxDate"
+            [value]="date()"
+            (change)="selectDate($any($event.target).value)"
+          />
+        </div>
+
+        <!-- Time -->
+        <div class="step">
+          <h3 class="step-title">{{ lang.t('booking.step.time') }}</h3>
+          @if (slots().length === 0) {
+            <p class="no-slots">
+              {{ angelId() && date() ? lang.t('schedule.off') : '—' }}
+            </p>
+          } @else {
+            <div class="slot-grid">
+              @for (t of slots(); track t) {
+                <button
+                  type="button"
+                  class="slot"
+                  [class.selected]="time() === t"
+                  [disabled]="!date()"
+                  (click)="selectTime(t)"
+                >
+                  {{ t }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Contact verification (OTP) -->
+        <div class="step">
+          <h3 class="step-title">{{ lang.t('booking.verify.title') }}</h3>
+          <p class="step-sub">{{ lang.t('booking.verify.sub') }}</p>
+
+          @if (otp.step() === 'idle') {
+            <div class="verify-row">
+              <input
+                class="verify-input"
+                type="text"
+                [value]="contactInput()"
+                (input)="contactInput.set($any($event.target).value)"
+                [placeholder]="lang.t('booking.verify.contact')"
+                (keydown.enter)="sendCode()"
+              />
+              <button type="button" class="btn btn-ghost" (click)="sendCode()">
+                {{ lang.t('booking.verify.send') }}
+              </button>
+            </div>
+          }
+
+          @if (otp.step() === 'sent') {
+            <p class="verify-sent">
+              {{ lang.t('booking.verify.sentTo') }} <strong>{{ otp.contact() }}</strong>
+            </p>
+            <div class="verify-row">
+              <input
+                class="verify-input otp"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                [value]="otpInput()"
+                (input)="otpInput.set($any($event.target).value)"
+                placeholder="000000"
+                (keydown.enter)="verifyCode()"
+              />
+              <button type="button" class="btn btn-ghost" (click)="verifyCode()">
+                {{ lang.t('booking.verify.verify') }}
+              </button>
+            </div>
+            <div class="verify-actions">
+              <button type="button" class="link-btn" (click)="resendCode()">
+                {{ lang.t('booking.verify.resend') }}
+              </button>
+              <button type="button" class="link-btn" (click)="changeContact()">
+                {{ lang.t('booking.verify.change') }}
+              </button>
+            </div>
+            <p class="demo-code">{{ lang.t('booking.verify.demo', { code: otp.devCode() }) }}</p>
+          }
+
+          @if (otp.step() === 'verified') {
+            <div class="verified-badge">
+              <span class="verified-check">✓</span>
+              <span>{{ lang.t('booking.verify.verified') }} — {{ otp.contact() }}</span>
+              <button type="button" class="link-btn" (click)="changeContact()">
+                {{ lang.t('booking.verify.change') }}
+              </button>
+            </div>
+          }
+
+          @if (otp.error()) {
+            <p class="verify-error">{{ lang.t('booking.verify.invalid') }}</p>
+          }
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <aside class="summary">
+        <h3>{{ lang.t('booking.summary') }}</h3>
+        <dl>
+          <div><dt>{{ lang.t('booking.sum.service') }}</dt><dd>{{ serviceIdx() !== null ? serviceName(serviceIdx()!) + ' · ' + selectedDuration() + ' min' : '—' }}</dd></div>
+          <div><dt>{{ lang.t('booking.sum.price') }}</dt><dd>{{ totalPrice() !== null ? totalPrice() + ' zł' : '—' }}</dd></div>
+          <div><dt>{{ lang.t('booking.sum.angel') }}</dt><dd>{{ selectedAngel()?.name ?? lang.t('booking.any') }}</dd></div>
+          <div><dt>{{ lang.t('booking.sum.date') }}</dt><dd>{{ date() || '—' }}</dd></div>
+          <div><dt>{{ lang.t('booking.sum.time') }}</dt><dd>{{ time() || '—' }}</dd></div>
+          <div><dt>{{ lang.t('booking.sum.contact') }}</dt><dd>{{ otp.step() === 'verified' ? otp.contact() : '—' }}</dd></div>
+        </dl>
+
+        @if (!complete) {
+          <p class="incomplete">{{ lang.t('booking.incomplete') }}</p>
+        }
+
+        @if (complete) {
+          <button type="button" class="btn btn-primary btn-block" (click)="submit()">
+            {{ lang.t('booking.confirm') }}
+          </button>
+        } @else {
+          <span class="btn btn-primary btn-block disabled">{{ lang.t('booking.confirm') }}</span>
+        }
+        <p class="summary-note">{{ lang.t('booking.note') }}</p>
+        <a routerLink="/" class="back-link">← {{ lang.t('nav.home') }}</a>
+      </aside>
+    </div>
+    } @else {
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2 class="success-title">{{ lang.t('booking.success.title') }}</h2>
+      <p class="success-ref">
+        {{ lang.t('booking.success.ref') }}: <strong>{{ bookingRef }}</strong>
+      </p>
+      <p class="success-sub">
+        {{ lang.t('booking.success.sub', { contact: otp.contact() }) }}
+      </p>
+      <p class="success-demo">{{ lang.t('booking.success.demo') }}</p>
+      <div class="success-actions">
+        <a class="btn btn-primary" [href]="confirmUrl" target="_blank" rel="noopener">
+          {{ lang.t('booking.success.whatsapp') }}
+        </a>
+        <button type="button" class="btn btn-ghost" (click)="resetForm()">
+          {{ lang.t('booking.success.new') }}
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</section>

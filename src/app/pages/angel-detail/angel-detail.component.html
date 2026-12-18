@@ -1,6 +1,6 @@
 <section class="section">
   <div class="container">
-    <a routerLink="/aniolki" class="back-link">← {{ lang.t('angels.back') }}</a>
+    <a routerLink="/angels" class="back-link">← {{ lang.t('angels.back') }}</a>
 
     @if (angel(); as a) {
       <div class="detail-grid">
@@ -10,10 +10,10 @@
           <span class="kicker">{{ lang.t('angels.kicker') }}</span>
           <h1 class="detail-name">{{ a.name }} <span class="detail-age">{{ a.age }} {{ lang.t('angels.age') }}</span></h1>
 
-          @if (a.shift) {
+          @if (todayShift(a); as shift) {
             <p class="now-line">
               <span class="badge-live"><span class="dot"></span>{{ lang.t('angels.now') }}</span>
-              {{ a.shift.start }}–{{ a.shift.end }} {{ lang.t('angels.hours') }}
+              {{ shift.start }}–{{ shift.end }} {{ lang.t('angels.hours') }}
             </p>
           } @else {
             <p class="now-line off">{{ lang.t('schedule.off') }}</p>
@@ -33,7 +33,7 @@
           <div class="week-shifts">
             @for (w of weekShifts(a); track w.day) {
               <div class="week-day" [class.off-day]="!w.shift">
-                <span class="week-day-name">{{ w.day }}</span>
+                <span class="week-day-name">{{ w.day }} <span class="week-day-date">{{ w.date.slice(8) }}.{{ w.date.slice(5, 7) }}</span></span>
                 <span class="week-day-shift">
                   {{ w.shift ? w.shift.start + '–' + w.shift.end : lang.t('schedule.off') }}
                 </span>
@@ -41,7 +41,7 @@
             }
           </div>
 
-          <a class="btn btn-primary" style="margin-top: 2rem" [href]="site.whatsapp" target="_blank" rel="noopener">
+          <a class="btn btn-primary" style="margin-top: 2rem" [routerLink]="['/booking']" [queryParams]="{ angel: a.id }">
             {{ lang.t('angels.book') }}
           </a>
         </div>

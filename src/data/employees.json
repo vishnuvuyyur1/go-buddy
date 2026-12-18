@@ -1,0 +1,7 @@
+[
+  { "id": "emma", "realName": "Emma Zielińska", "alias": "Emma", "password": "emma123", "startDate": "2026-01-01" },
+  { "id": "hania", "realName": "Hania Kowalczyk", "alias": "Hania", "password": "hania123", "startDate": "2026-01-01" },
+  { "id": "ela", "realName": "Ela Wiśniewska", "alias": "Ela", "password": "ela123", "startDate": "2026-01-01" },
+  { "id": "wiki", "realName": "Wiki Lewandowska", "alias": "Wiki", "password": "wiki123", "startDate": "2026-01-01" },
+  { "id": "dalia", "realName": "Dalia Szymańska", "alias": "Dalia", "password": "dalia123", "startDate": "2026-01-01" }
+]

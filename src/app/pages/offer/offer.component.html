@@ -18,7 +18,7 @@
             <span class="service-duration">{{ s.duration }} {{ lang.t('offer.duration') }}</span>
             <span class="service-price">{{ s.price }} zł</span>
           </div>
-          <a class="btn btn-ghost service-book" [href]="site.whatsapp" target="_blank" rel="noopener">
+          <a class="btn btn-ghost service-book" [routerLink]="['/booking']" [queryParams]="{ service: i }">
             {{ lang.t('offer.book') }}
           </a>
         </div>

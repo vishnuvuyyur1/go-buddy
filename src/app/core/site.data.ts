@@ -91,7 +91,8 @@ export interface Angel {
   about: { pl: string; en: string };
   specs: { pl: string[]; en: string[] };
   photo: string; // css gradient seed / initials
-  shift: { start: string; end: string } | null; // today's shift, null = off
+  /** true = login-only employee without a public profile page */
+  staffOnly?: boolean;
 }
 
 export const angels: Angel[] = [
@@ -108,7 +109,6 @@ export const angels: Angel[] = [
       en: ['Erotic massage', 'Essential oils', 'English', 'Smile'],
     },
     photo: 'linear-gradient(135deg,#3d1f2e,#8a4a5f)',
-    shift: { start: '10:00', end: '17:00' },
   },
   {
     id: 'hania',
@@ -123,7 +123,6 @@ export const angels: Angel[] = [
       en: ['Hot oil massage', 'Evening visits', 'Polish', 'Dance'],
     },
     photo: 'linear-gradient(135deg,#2a1f3d,#6a4a8a)',
-    shift: { start: '10:00', end: '17:00' },
   },
   {
     id: 'ela',
@@ -138,7 +137,6 @@ export const angels: Angel[] = [
       en: ['Classic massage', 'VIP scenarios', 'English', 'Conversation'],
     },
     photo: 'linear-gradient(135deg,#3d2a1f,#8a6a4a)',
-    shift: { start: '10:00', end: '21:00' },
   },
   {
     id: 'wiki',
@@ -153,7 +151,6 @@ export const angels: Angel[] = [
       en: ['Erotic massage', 'Evening visits', 'Polish', 'Music'],
     },
     photo: 'linear-gradient(135deg,#1f3d33,#4a8a6a)',
-    shift: { start: '17:00', end: '23:00' },
   },
   {
     id: 'dalia',
@@ -168,17 +165,5 @@ export const angels: Angel[] = [
       en: ['Erotic massage', 'Long sessions', 'English', 'Aromatherapy'],
     },
     photo: 'linear-gradient(135deg,#3d1f2e,#a04a6a)',
-    shift: { start: '17:00', end: '23:00' },
   },
 ];
-
-// Weekly schedule: day index (0=Mon..6=Sun) -> angelId -> shift or null (off)
-export const weeklySchedule: Record<number, Record<string, { start: string; end: string } | null>> = {
-  0: { emma: { start: '10:00', end: '17:00' }, hania: { start: '10:00', end: '17:00' }, ela: { start: '10:00', end: '21:00' }, wiki: null, dalia: null },
-  1: { emma: { start: '10:00', end: '17:00' }, hania: { start: '10:00', end: '17:00' }, ela: { start: '10:00', end: '21:00' }, wiki: null, dalia: null },
-  2: { emma: { start: '10:00', end: '17:00' }, hania: { start: '10:00', end: '17:00' }, ela: { start: '10:00', end: '21:00' }, wiki: { start: '17:00', end: '23:00' }, dalia: { start: '17:00', end: '23:00' } },
-  3: { emma: { start: '10:00', end: '17:00' }, hania: { start: '10:00', end: '17:00' }, ela: { start: '10:00', end: '21:00' }, wiki: { start: '17:00', end: '23:00' }, dalia: { start: '17:00', end: '23:00' } },
-  4: { emma: { start: '10:00', end: '17:00' }, hania: { start: '10:00', end: '17:00' }, ela: { start: '10:00', end: '21:00' }, wiki: { start: '17:00', end: '23:00' }, dalia: { start: '17:00', end: '23:00' } },
-  5: { emma: null, hania: null, ela: { start: '12:00', end: '21:00' }, wiki: { start: '14:00', end: '23:00' }, dalia: { start: '14:00', end: '23:00' } },
-  6: { emma: null, hania: null, ela: { start: '12:00', end: '21:00' }, wiki: { start: '14:00', end: '23:00' }, dalia: { start: '14:00', end: '23:00' } },
-};

@@ -1,8 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { LangService } from '../../core/lang.service';
-import { angels, site } from '../../core/site.data';
+import { ScheduleStore, type Shift } from '../../core/schedule.store';
+import { EmployeeStore } from '../../core/employee.store';
+import { site, type Angel } from '../../core/site.data';
+import { todayStr } from '../../core/time.util';
 
 @Component({
   selector: 'app-home',
@@ -12,8 +15,16 @@ import { angels, site } from '../../core/site.data';
 })
 export class HomeComponent {
   protected readonly lang = inject(LangService);
+  protected readonly store = inject(ScheduleStore);
+  protected readonly empStore = inject(EmployeeStore);
   protected readonly site = site;
-  protected readonly workingToday = angels.filter((a) => a.shift !== null);
+
+  protected readonly workingToday = computed(() => {
+    const today = todayStr();
+    return this.empStore.staff()
+      .map((angel) => ({ angel, shift: this.store.shiftForDate(today, angel.id) }))
+      .filter((x): x is { angel: Angel; shift: Shift } => x.shift !== null);
+  });
 
   protected readonly mapEmbed: SafeResourceUrl;
 

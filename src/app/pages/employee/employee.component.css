@@ -1,0 +1,275 @@
+.emp {
+  max-width: 720px;
+}
+
+.login-card {
+  max-width: 440px;
+  margin: 2rem auto;
+  padding: 2.5rem 2.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: rgba(27, 20, 32, 0.6);
+}
+
+.login-card .section-title {
+  font-size: 2rem;
+}
+
+.field {
+  margin-top: 1.4rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.emp-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: var(--bg-card);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color-scheme: dark;
+}
+
+.emp-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+select.emp-input {
+  cursor: pointer;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 1.6rem;
+}
+
+.emp-hint {
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.emp-error {
+  margin-top: 1rem;
+  color: #e08a8a;
+  font-size: 0.85rem;
+}
+
+.emp-saved {
+  margin-top: 1rem;
+  color: #9be3b4;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.emp-note {
+  margin-top: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Panel */
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.panel-head .section-title {
+  font-size: 2rem;
+}
+
+.panel-title {
+  font-size: 1.6rem;
+}
+
+.week-label {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--color-cream);
+  margin: 1.75rem 0 0.9rem;
+}
+
+.week-editor {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.day-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: rgba(27, 20, 32, 0.55);
+}
+
+.day-row.off-row {
+  opacity: 0.65;
+}
+
+.day-row.past-row {
+  opacity: 0.5;
+}
+
+.toggle-opt:disabled,
+.emp-input:disabled {
+  cursor: not-allowed;
+}
+
+.day-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.day-date {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-gold);
+  margin-top: 0.15rem;
+}
+
+.work-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.toggle-opt {
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-opt + .toggle-opt {
+  border-left: 1px solid var(--color-line);
+}
+
+.toggle-opt.selected {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-rose));
+  color: #170f14;
+}
+
+.time-pickers {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.time-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.time-field span {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.time-field .emp-input {
+  width: auto;
+  min-width: 92px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.88rem;
+}
+
+.day-off-label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Change password */
+.pw-card {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.pw-card .panel-title {
+  margin-bottom: 1rem;
+}
+
+.pw-row {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-end;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.pw-sent {
+  margin-top: 1rem;
+  color: var(--color-cream);
+  font-size: 0.9rem;
+}
+
+.pw-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.9rem;
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  color: var(--color-cream);
+}
+
+@media (max-width: 640px) {
+  .day-row {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .time-pickers {
+    flex-direction: column;
+  }
+}

@@ -1,3 +1,10 @@
+.week-heading {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-cream);
+  margin: 2.75rem 0 1rem;
+}
+
 .schedule-wrap {
   overflow-x: auto;
   border: 1px solid var(--color-line);
@@ -62,6 +69,23 @@
   background: rgba(212, 163, 115, 0.07);
 }
 
+.past-col {
+  opacity: 0.45;
+}
+
+.th-day {
+  display: block;
+}
+
+.th-date {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--color-gold);
+  margin-top: 0.15rem;
+  letter-spacing: 0.02em;
+}
+
 .today-badge {
   display: block;
   font-size: 0.6rem;
@@ -84,4 +108,164 @@
 .off {
   color: rgba(168, 152, 159, 0.4);
   font-size: 0.78rem;
+}
+
+/* Pick a date & time */
+.pick-block {
+  margin-bottom: 1rem;
+}
+
+.pick-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.pick-sub {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.5rem;
+}
+
+.date-strip {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 163, 115, 0.35) transparent;
+}
+
+.date-chip {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 74px;
+  padding: 0.8rem 0.6rem 0.7rem;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  background: rgba(27, 20, 32, 0.6);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.date-chip:hover:not(:disabled) {
+  border-color: rgba(212, 163, 115, 0.45);
+}
+
+.date-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.date-chip.selected {
+  border-color: var(--color-gold);
+  background: rgba(212, 163, 115, 0.12);
+  box-shadow: 0 0 0 1px var(--color-gold) inset;
+}
+
+.chip-day {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.chip-num {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.chip-month {
+  font-size: 0.68rem;
+  color: var(--color-muted);
+}
+
+.chip-today {
+  position: absolute;
+  top: -8px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #170f14;
+  background: var(--color-gold);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.no-angels {
+  color: var(--color-muted);
+  padding: 1.5rem 0;
+}
+
+.day-angels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.day-angel-card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: rgba(27, 20, 32, 0.6);
+}
+
+.day-angel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.day-angel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-cream);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.day-angel-name:hover {
+  color: var(--color-gold);
+}
+
+.day-shift {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.5rem;
+}
+
+.slot-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.4rem;
+  border-radius: 9px;
+  border: 1px solid var(--color-line);
+  background: rgba(14, 10, 16, 0.5);
+  color: var(--color-cream);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.slot-link:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-1px);
 }

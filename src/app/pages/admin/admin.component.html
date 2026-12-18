@@ -1,0 +1,364 @@
+<section class="section">
+  <div class="container emp">
+    @if (step() === 'login') {
+      <div class="login-card">
+        <span class="kicker">{{ lang.t('admin.kicker') }}</span>
+        <h1 class="section-title">{{ lang.t('admin.login.title') }}</h1>
+        <p class="section-sub">{{ lang.t('admin.login.sub') }}</p>
+
+        <div class="field">
+          <label>{{ lang.t('admin.login.pass') }}</label>
+          <input
+            class="emp-input"
+            type="password"
+            [value]="password()"
+            (input)="password.set($any($event.target).value)"
+            (keydown.enter)="login()"
+          />
+        </div>
+
+        @if (loginError()) {
+          <p class="emp-error">{{ lang.t('admin.login.error') }}</p>
+        }
+
+        <button type="button" class="btn btn-primary btn-block" (click)="login()">
+          {{ lang.t('admin.login.btn') }}
+        </button>
+        <p class="emp-hint">{{ lang.t('admin.login.hint') }}</p>
+      </div>
+    } @else {
+      <div class="panel-head">
+        <div>
+          <span class="kicker">{{ lang.t('admin.kicker') }}</span>
+          <h1 class="section-title">{{ lang.t('admin.title') }}</h1>
+        </div>
+        <button type="button" class="btn btn-ghost" (click)="logout()">
+          {{ lang.t('admin.logout') }}
+        </button>
+      </div>
+
+      <div class="panel-body">
+        <div class="tabs">
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="tab() === 'active'"
+            (click)="tab.set('active')"
+          >{{ lang.t('admin.tab.active') }}</button>
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="tab() === 'history'"
+            (click)="tab.set('history')"
+          >{{ lang.t('admin.tab.history') }}</button>
+        </div>
+
+        @if (tab() === 'active') {
+        <h2 class="panel-title">{{ lang.t('admin.add.title') }}</h2>
+        <div class="add-form">
+          <div class="field">
+            <label>{{ lang.t('admin.name') }}</label>
+            <input class="emp-input" type="text" [value]="newRealName()" (input)="newRealName.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.alias') }}</label>
+            <input class="emp-input" type="text" [value]="newAlias()" (input)="newAlias.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.password') }}</label>
+            <input class="emp-input" type="text" [value]="newPassword()" (input)="newPassword.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.whatsapp') }}</label>
+            <input class="emp-input" type="tel" [value]="newPhone()" (input)="newPhone.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.email') }}</label>
+            <input class="emp-input" type="email" [value]="newEmail()" (input)="newEmail.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.address') }}</label>
+            <input class="emp-input" type="text" [value]="newAddress()" (input)="newAddress.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.idtype') }}</label>
+            <select class="emp-input" [value]="newIdType()" (change)="newIdType.set($any($event.target).value)">
+              <option value="" disabled>{{ lang.t('admin.f.idtype') }}</option>
+              @for (t of idTypes; track t) {
+                <option [value]="t">{{ idTypeLabel(t) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.idnumber') }}</label>
+            <input class="emp-input" type="text" [value]="newIdNumber()" (input)="newIdNumber.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.pesel') }}</label>
+            <input class="emp-input" type="text" inputmode="numeric" maxlength="11" [value]="newPesel()" (input)="newPesel.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label>{{ lang.t('admin.f.start') }}</label>
+            <input class="emp-input" type="date" [value]="newStartDate()" (input)="newStartDate.set($any($event.target).value)" />
+          </div>
+          <button type="button" class="btn btn-primary add-btn" (click)="add()">
+            {{ lang.t('admin.addBtn') }}
+          </button>
+        </div>
+
+        @if (addError()) {
+          <p class="emp-error">{{ lang.t('admin.addError') }}</p>
+        }
+        @if (lastAdded(); as added) {
+          <p class="emp-saved">
+            {{ lang.t('admin.added', { name: added.realName, alias: added.alias, id: added.id }) }}
+          </p>
+        }
+
+        @if (pendingDelete(); as pd) {
+          <div class="delete-bar">
+            <span class="delete-bar-text">
+              {{ lang.t('admin.deleteHint') }} <strong>{{ pd.realName }}</strong>
+            </span>
+            <input
+              class="emp-input delete-date"
+              type="date"
+              [value]="pendingEndDate()"
+              (input)="pendingEndDate.set($any($event.target).value)"
+            />
+            <button type="button" class="btn btn-primary btn-sm" (click)="confirmDelete()">
+              {{ lang.t('admin.delete') }}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="cancelDelete()">
+              {{ lang.t('admin.cancel') }}
+            </button>
+          </div>
+        }
+
+        <div class="table-wrap">
+          <table class="emp-table">
+            <thead>
+              <tr>
+                <th>{{ lang.t('admin.col.name') }}</th>
+                <th>{{ lang.t('admin.col.alias') }}</th>
+                <th>{{ lang.t('admin.col.id') }}</th>
+                <th>{{ lang.t('admin.col.pass') }}</th>
+                <th>{{ lang.t('admin.f.whatsapp') }}</th>
+                <th>{{ lang.t('admin.f.email') }}</th>
+                <th>{{ lang.t('admin.f.address') }}</th>
+                <th>{{ lang.t('admin.f.idtype') }}</th>
+                <th>{{ lang.t('admin.f.idnumber') }}</th>
+                <th>{{ lang.t('admin.f.pesel') }}</th>
+                <th>{{ lang.t('admin.f.start') }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of empStore.accounts(); track e.id) {
+                <tr>
+                  <td>{{ e.realName }}</td>
+                  <td>{{ e.alias }}</td>
+                  <td class="mono">{{ e.id }}</td>
+                  <td class="mono">
+                    {{ e.password }}
+                    @if (e.mustChangePassword) {
+                      <span class="pw-flag">{{ lang.t('admin.pw.required') }}</span>
+                    }
+                  </td>
+                  <td class="mono">{{ e.phone ?? '—' }}</td>
+                  <td>{{ e.email ?? '—' }}</td>
+                  <td>{{ e.address ?? '—' }}</td>
+                  <td>{{ idTypeLabel(e.idType) }}</td>
+                  <td class="mono">{{ e.idNumber ?? '—' }}</td>
+                  <td class="mono">{{ e.pesel ?? '—' }}</td>
+                  <td>{{ e.startDate ?? '—' }}</td>
+                  <td class="actions">
+                    <button type="button" class="btn btn-ghost btn-sm" (click)="remove(e)">
+                      {{ lang.t('admin.delete') }}
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="12" class="empty">{{ lang.t('admin.empty') }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        } @else {
+        <div class="table-wrap">
+          <table class="emp-table">
+            <thead>
+              <tr>
+                <th>{{ lang.t('admin.col.name') }}</th>
+                <th>{{ lang.t('admin.col.alias') }}</th>
+                <th>{{ lang.t('admin.col.id') }}</th>
+                <th>{{ lang.t('admin.col.pass') }}</th>
+                <th>{{ lang.t('admin.f.whatsapp') }}</th>
+                <th>{{ lang.t('admin.f.email') }}</th>
+                <th>{{ lang.t('admin.f.address') }}</th>
+                <th>{{ lang.t('admin.f.idtype') }}</th>
+                <th>{{ lang.t('admin.f.idnumber') }}</th>
+                <th>{{ lang.t('admin.f.pesel') }}</th>
+                <th>{{ lang.t('admin.f.start') }}</th>
+                <th>{{ lang.t('admin.f.end') }}</th>
+                <th>{{ lang.t('admin.col.status') }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of history(); track e.id) {
+                <tr [class.history-row]="!!e.endDate">
+                  <td>{{ e.realName }}</td>
+                  <td>{{ e.alias }}</td>
+                  <td class="mono">{{ e.id }}</td>
+                  <td class="mono">
+                    {{ e.password }}
+                    @if (e.mustChangePassword) {
+                      <span class="pw-flag">{{ lang.t('admin.pw.required') }}</span>
+                    }
+                  </td>
+                  <td class="mono">{{ e.phone ?? '—' }}</td>
+                  <td>{{ e.email ?? '—' }}</td>
+                  <td>{{ e.address ?? '—' }}</td>
+                  <td>{{ idTypeLabel(e.idType) }}</td>
+                  <td class="mono">{{ e.idNumber ?? '—' }}</td>
+                  <td class="mono">{{ e.pesel ?? '—' }}</td>
+                  <td>{{ e.startDate ?? '—' }}</td>
+                  <td>{{ e.endDate ?? '—' }}</td>
+                  <td>
+                    <span class="status" [class.ended]="!!e.endDate">
+                      {{ e.endDate ? lang.t('admin.status.ended') : lang.t('admin.status.active') }}
+                    </span>
+                  </td>
+                  <td class="actions">
+                    @if (e.endDate) {
+                      <button type="button" class="btn btn-ghost btn-sm" (click)="restore(e)">
+                        {{ lang.t('admin.restore') }}
+                      </button>
+                    }
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="14" class="empty">{{ lang.t('admin.historyEmpty') }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        }
+
+        <!-- Change admin password (OTP via WhatsApp) -->
+        <div class="pw-card">
+          <h2 class="panel-title">{{ lang.t('employee.password.title') }}</h2>
+
+          @if (!pwOpen()) {
+            <button type="button" class="btn btn-ghost" (click)="openPw()">
+              {{ lang.t('employee.password.change') }}
+            </button>
+          } @else {
+            @if (pwDone()) {
+              <p class="emp-saved">✓ {{ lang.t('employee.password.done') }}</p>
+              <div class="panel-actions" style="margin-top: 1rem">
+                <button type="button" class="btn btn-ghost" (click)="closePw()">
+                  {{ lang.t('employee.password.close') }}
+                </button>
+              </div>
+            } @else if (otp.step() !== 'verified') {
+              @if (otp.step() === 'idle') {
+                <p class="section-sub">{{ lang.t('booking.verify.sub') }}</p>
+                <div class="pw-row">
+                  <div class="field" style="flex: 1; margin-top: 0">
+                    <label>{{ lang.t('employee.password.phone') }}</label>
+                    <input
+                      class="emp-input"
+                      type="tel"
+                      [value]="pwContact()"
+                      (input)="pwContact.set($any($event.target).value)"
+                      (keydown.enter)="sendPwCode()"
+                    />
+                  </div>
+                  <button type="button" class="btn btn-primary" (click)="sendPwCode()">
+                    {{ lang.t('booking.verify.send') }}
+                  </button>
+                </div>
+              } @else {
+                <p class="pw-sent">
+                  {{ lang.t('booking.verify.sentTo') }} <strong>{{ otp.contact() }}</strong>
+                </p>
+                <div class="pw-row">
+                  <div class="field" style="flex: 1; margin-top: 0">
+                    <label>{{ lang.t('booking.verify.code') }}</label>
+                    <input
+                      class="emp-input"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="6"
+                      [value]="pwCode()"
+                      (input)="pwCode.set($any($event.target).value)"
+                      (keydown.enter)="verifyPwCode()"
+                    />
+                  </div>
+                  <button type="button" class="btn btn-primary" (click)="verifyPwCode()">
+                    {{ lang.t('booking.verify.verify') }}
+                  </button>
+                </div>
+                <div class="pw-links">
+                  <button type="button" class="link-btn" (click)="resendPwCode()">
+                    {{ lang.t('booking.verify.resend') }}
+                  </button>
+                  <button type="button" class="link-btn" (click)="openPw()">
+                    {{ lang.t('booking.verify.change') }}
+                  </button>
+                </div>
+                <p class="emp-hint" style="text-align: left">{{ lang.t('booking.verify.demo', { code: otp.devCode() }) }}</p>
+              }
+              @if (otp.error()) {
+                <p class="emp-error">{{ lang.t('booking.verify.invalid') }}</p>
+              }
+            } @else {
+              <p class="pw-sent">✓ {{ lang.t('booking.verify.verified') }} — {{ otp.contact() }}</p>
+              <div class="pw-row">
+                <div class="field" style="flex: 1; margin-top: 0">
+                  <label>{{ lang.t('employee.password.new') }}</label>
+                  <input
+                    class="emp-input"
+                    type="password"
+                    [value]="pwNew()"
+                    (input)="pwNew.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field" style="flex: 1; margin-top: 0">
+                  <label>{{ lang.t('employee.password.confirm') }}</label>
+                  <input
+                    class="emp-input"
+                    type="password"
+                    [value]="pwConfirm()"
+                    (input)="pwConfirm.set($any($event.target).value)"
+                    (keydown.enter)="savePw()"
+                  />
+                </div>
+              </div>
+              @if (pwError()) {
+                <p class="emp-error">{{ lang.t('employee.password.mismatch') }}</p>
+              }
+              <div class="panel-actions" style="margin-top: 1rem">
+                <button type="button" class="btn btn-primary" (click)="savePw()">
+                  {{ lang.t('employee.password.save') }}
+                </button>
+                <button type="button" class="btn btn-ghost" (click)="closePw()">
+                  {{ lang.t('employee.password.cancel') }}
+                </button>
+              </div>
+            }
+          }
+        </div>
+
+        <p class="emp-note">{{ lang.t('admin.note') }}</p>
+      </div>
+    }
+  </div>
+</section>

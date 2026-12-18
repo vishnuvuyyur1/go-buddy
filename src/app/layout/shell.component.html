@@ -29,7 +29,7 @@
             (click)="setLang('en')"
           >EN</button>
         </div>
-        <a class="btn btn-primary nav-book" [href]="site.whatsapp" target="_blank" rel="noopener">
+        <a class="btn btn-primary nav-book" routerLink="/booking" (click)="closeMenu()">
           {{ lang.t('nav.book') }}
         </a>
       </div>
@@ -48,7 +48,7 @@
           (click)="setLang('en')"
         >EN</button>
       </div>
-      <a class="btn btn-primary desktop-only" [href]="site.whatsapp" target="_blank" rel="noopener">
+      <a class="btn btn-primary desktop-only" routerLink="/booking">
         {{ lang.t('nav.book') }}
       </a>
       <button class="burger" type="button" (click)="toggleMenu()" [attr.aria-label]="lang.t('nav.menu')">
@@ -75,11 +75,11 @@
     <div class="footer-col">
       <h4>{{ lang.t('footer.page') }}</h4>
       <a routerLink="/">{{ lang.t('nav.home') }}</a>
-      <a routerLink="/o-nas">{{ lang.t('nav.about') }}</a>
-      <a routerLink="/oferta">{{ lang.t('nav.offer') }}</a>
-      <a routerLink="/grafik">{{ lang.t('nav.schedule') }}</a>
-      <a routerLink="/aniolki">{{ lang.t('nav.angels') }}</a>
-      <a routerLink="/praca">{{ lang.t('nav.jobs') }}</a>
+      <a routerLink="/about">{{ lang.t('nav.about') }}</a>
+      <a routerLink="/services">{{ lang.t('nav.offer') }}</a>
+      <a routerLink="/schedule">{{ lang.t('nav.schedule') }}</a>
+      <a routerLink="/angels">{{ lang.t('nav.angels') }}</a>
+      <a routerLink="/jobs">{{ lang.t('nav.jobs') }}</a>
     </div>
 
     <div class="footer-col">
@@ -92,8 +92,10 @@
 
     <div class="footer-col">
       <h4>{{ lang.t('footer.documents') }}</h4>
-      <a routerLink="/dokumenty/polityka-prywatnosci">{{ lang.t('footer.privacy') }}</a>
-      <a routerLink="/dokumenty/regulamin">{{ lang.t('footer.terms') }}</a>
+      <a routerLink="/documents/privacy">{{ lang.t('footer.privacy') }}</a>
+      <a routerLink="/documents/terms">{{ lang.t('footer.terms') }}</a>
+      <a routerLink="/employee">{{ lang.t('footer.employees') }}</a>
+      <a routerLink="/admin">{{ lang.t('footer.admin') }}</a>
       <a [href]="site.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>

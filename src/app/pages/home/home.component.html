@@ -8,10 +8,10 @@
     </h1>
     <p class="hero-sub fade-up" style="animation-delay: 0.2s">{{ lang.t('home.subtitle') }}</p>
     <div class="hero-actions fade-up" style="animation-delay: 0.3s">
-      <a class="btn btn-primary" [href]="site.whatsapp" target="_blank" rel="noopener">
+      <a class="btn btn-primary" routerLink="/booking">
         {{ lang.t('home.cta') }}
       </a>
-      <a class="btn btn-ghost" routerLink="/oferta">{{ lang.t('nav.offer') }}</a>
+      <a class="btn btn-ghost" routerLink="/services">{{ lang.t('nav.offer') }}</a>
     </div>
   </div>
   <a class="scroll-hint" href="#dzisiaj">{{ lang.t('home.scroll') }} ↓</a>
@@ -27,26 +27,34 @@
     </div>
 
     <div class="angel-grid">
-      @for (angel of workingToday; track angel.id) {
-        <a class="angel-card" [routerLink]="['/aniolki', angel.id]">
-          <div class="angel-visual" [style.background]="angel.photo" [attr.data-initials]="angel.name[0] + angel.name[angel.name.length - 1]"></div>
+      @for (item of workingToday(); track item.angel.id) {
+        <a
+          class="angel-card"
+          [routerLink]="item.angel.staffOnly ? ['/booking'] : ['/angels', item.angel.id]"
+          [queryParams]="item.angel.staffOnly ? { angel: item.angel.id } : null"
+        >
+          <div class="angel-visual" [style.background]="item.angel.photo" [attr.data-initials]="item.angel.name[0] + item.angel.name[item.angel.name.length - 1]"></div>
           <div class="angel-info">
             <div class="angel-name-row">
-              <h3>{{ angel.name }}</h3>
+              <h3>{{ item.angel.name }}</h3>
               <span class="badge-live"><span class="dot"></span>{{ lang.t('home.today.now') }}</span>
             </div>
             <p class="angel-meta">
-              {{ angel.shift!.start }}–{{ angel.shift!.end }} {{ lang.t('home.today.hours') }} ·
-              {{ angel.age }} {{ lang.t('angels.age') }}
+              {{ item.shift.start }}–{{ item.shift.end }} {{ lang.t('home.today.hours') }}
+              @if (item.angel.age) {
+                · {{ item.angel.age }} {{ lang.t('angels.age') }}
+              }
             </p>
-            <span class="angel-link">{{ lang.t('home.today.view') }} →</span>
+            <span class="angel-link">
+              {{ item.angel.staffOnly ? lang.t('nav.book') : lang.t('home.today.view') }} →
+            </span>
           </div>
         </a>
       }
     </div>
 
     <div class="center" style="margin-top: 2.5rem">
-      <a class="btn btn-ghost" routerLink="/grafik">{{ lang.t('home.today.all') }}</a>
+      <a class="btn btn-ghost" routerLink="/schedule">{{ lang.t('home.today.all') }}</a>
     </div>
   </div>
 </section>
@@ -73,7 +81,7 @@
       <span class="kicker">{{ lang.t('home.offer.t') }}</span>
       <h2 class="section-title">{{ lang.t('home.offer.t') }}</h2>
       <p class="section-sub" style="max-width: 52ch">{{ lang.t('home.offer.d') }}</p>
-      <a class="btn btn-primary" style="margin-top: 1.75rem" routerLink="/oferta">
+      <a class="btn btn-primary" style="margin-top: 1.75rem" routerLink="/services">
         {{ lang.t('home.offer.link') }}
       </a>
     </div>
@@ -104,7 +112,7 @@
       </div>
 
       <div class="hero-actions" style="margin-top: 2rem">
-        <a class="btn btn-primary" [href]="site.whatsapp" target="_blank" rel="noopener">
+        <a class="btn btn-primary" routerLink="/booking">
           {{ lang.t('home.loc.book') }}
         </a>
         <a class="btn btn-ghost" [href]="site.mapsUrl" target="_blank" rel="noopener">

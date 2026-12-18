@@ -17,11 +17,11 @@ export class ShellComponent {
 
   protected readonly navItems = [
     { key: 'nav.home', route: '/' },
-    { key: 'nav.about', route: '/o-nas' },
-    { key: 'nav.offer', route: '/oferta' },
-    { key: 'nav.schedule', route: '/grafik' },
-    { key: 'nav.angels', route: '/aniolki' },
-    { key: 'nav.jobs', route: '/praca' },
+    { key: 'nav.about', route: '/about' },
+    { key: 'nav.offer', route: '/services' },
+    { key: 'nav.schedule', route: '/schedule' },
+    { key: 'nav.angels', route: '/angels' },
+    { key: 'nav.jobs', route: '/jobs' },
   ] as const;
 
   protected setLang(l: Lang): void {

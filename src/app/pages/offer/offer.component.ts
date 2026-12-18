@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LangService } from '../../core/lang.service';
 import { addons, services, site } from '../../core/site.data';
 
 @Component({
   selector: 'app-offer',
+  imports: [RouterLink],
   templateUrl: './offer.component.html',
   styleUrl: './offer.component.css',
 })

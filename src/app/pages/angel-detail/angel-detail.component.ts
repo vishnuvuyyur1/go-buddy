@@ -1,9 +1,12 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { LangService, type I18nKey } from '../../core/lang.service';
-import { angels, site, weeklySchedule } from '../../core/site.data';
+import { EmployeeStore } from '../../core/employee.store';
+import { ScheduleStore } from '../../core/schedule.store';
+import { angels, site } from '../../core/site.data';
+import { currentWeek, todayStr } from '../../core/time.util';
 
 const dayKeys: I18nKey[] = [
   'schedule.day.mon',
@@ -23,15 +26,22 @@ const dayKeys: I18nKey[] = [
 })
 export class AngelDetailComponent {
   protected readonly lang = inject(LangService);
+  protected readonly store = inject(ScheduleStore);
+  private readonly empStore = inject(EmployeeStore);
   protected readonly site = site;
 
   private readonly route = inject(ActivatedRoute);
 
-  protected readonly angel = toSignal(
-    this.route.paramMap.pipe(
-      map((p) => angels.find((a) => a.id === p.get('id')))
-    )
+  private readonly angelId = toSignal(
+    this.route.paramMap.pipe(map((p) => p.get('id')))
   );
+
+  // Profile is hidden once the linked employee account is terminated
+  protected readonly angel = computed(() => {
+    const id = this.angelId();
+    const a = id ? angels.find((x) => x.id === id) : undefined;
+    return a && !this.empStore.isTerminated(a.id) ? a : undefined;
+  });
 
   protected aboutText(a: (typeof angels)[number]): string {
     return a.about[this.lang.lang()];
@@ -41,11 +51,16 @@ export class AngelDetailComponent {
     return a.specs[this.lang.lang()];
   }
 
-  // this week's shifts, Monday-first
-  protected weekShifts(a: (typeof angels)[number]): { day: string; shift: { start: string; end: string } | null }[] {
-    return dayKeys.map((key, i) => ({
-      day: this.lang.t(key),
-      shift: weeklySchedule[i]?.[a.id] ?? null,
+  protected todayShift(a: (typeof angels)[number]) {
+    return this.store.shiftForDate(todayStr(), a.id);
+  }
+
+  // this week's shifts with real dates, Monday-first
+  protected weekShifts(a: (typeof angels)[number]): { day: string; date: string; shift: { start: string; end: string } | null }[] {
+    return currentWeek().map((day) => ({
+      day: this.lang.t(dayKeys[day.weekdayIdx]),
+      date: day.str,
+      shift: this.store.shiftForDate(day.str, a.id),
     }));
   }
 }

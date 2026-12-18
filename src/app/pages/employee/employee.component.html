@@ -1,0 +1,254 @@
+<section class="section">
+  <div class="container emp">
+    @if (step() === 'login') {
+      <div class="login-card">
+        <span class="kicker">{{ lang.t('employee.login.title') }}</span>
+        <h1 class="section-title">{{ lang.t('employee.login.title') }}</h1>
+        <p class="section-sub">{{ lang.t('employee.login.sub') }}</p>
+
+        <div class="field">
+          <label>{{ lang.t('employee.login.name') }}</label>
+          <select
+            class="emp-input"
+            [value]="employeeId() ?? ''"
+            (change)="employeeId.set($any($event.target).value || null)"
+          >
+            <option value="" disabled>{{ lang.t('employee.login.name') }}</option>
+            @for (e of employees(); track e.id) {
+              <option [value]="e.id">{{ e.realName }} ({{ e.alias }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>{{ lang.t('employee.login.pass') }}</label>
+          <input
+            class="emp-input"
+            type="password"
+            [value]="password()"
+            (input)="password.set($any($event.target).value)"
+            (keydown.enter)="login()"
+          />
+        </div>
+
+        @if (loginError()) {
+          <p class="emp-error">{{ lang.t('employee.login.error') }}</p>
+        }
+
+        <button type="button" class="btn btn-primary btn-block" (click)="login()">
+          {{ lang.t('employee.login.btn') }}
+        </button>
+        <p class="emp-hint">{{ lang.t('employee.login.hint') }}</p>
+      </div>
+    } @else {
+      <div class="panel-head">
+        <div>
+          <span class="kicker">{{ lang.t('employee.login.title') }}</span>
+          <h1 class="section-title">
+            {{ lang.t('employee.welcome') }}, {{ selectedEmployee()?.realName }}
+          </h1>
+        </div>
+        <button type="button" class="btn btn-ghost" (click)="logout()">
+          {{ lang.t('employee.logout') }}
+        </button>
+      </div>
+
+      <div class="panel-body">
+        @if (mustChangePw()) {
+          <p class="emp-note" style="margin-top: 0">{{ lang.t('employee.pw.mustChange') }}</p>
+        } @else {
+        <div class="section-head" style="margin-bottom: 1.5rem">
+          <h2 class="panel-title">{{ lang.t('employee.schedule.title') }}</h2>
+          <p class="section-sub">{{ lang.t('employee.schedule.sub') }}</p>
+        </div>
+
+        @for (w of weeks; track $index) {
+          <h3 class="week-label">{{ lang.t($index === 0 ? 'schedule.week.this' : 'schedule.week.next') }}</h3>
+          <div class="week-editor">
+            @for (day of w; track day.str) {
+            <div class="day-row" [class.off-row]="!isWorking(day.str)" [class.past-row]="day.isPast">
+              <div class="day-name">
+                {{ dayName(day.weekdayIdx) }}
+                <span class="day-date">{{ day.dayNum < 10 ? '0' : '' }}{{ day.dayNum }}.{{ day.monthNum < 10 ? '0' : '' }}{{ day.monthNum }}</span>
+              </div>
+
+              <div class="work-toggle-group">
+                <button
+                  type="button"
+                  class="toggle-opt"
+                  [class.selected]="isWorking(day.str)"
+                  [disabled]="day.isPast"
+                  (click)="toggleDay(day.str, true)"
+                >{{ lang.t('employee.work') }}</button>
+                <button
+                  type="button"
+                  class="toggle-opt"
+                  [class.selected]="!isWorking(day.str)"
+                  [disabled]="day.isPast"
+                  (click)="toggleDay(day.str, false)"
+                >{{ lang.t('employee.off') }}</button>
+              </div>
+
+              @if (isWorking(day.str)) {
+                <div class="time-pickers">
+                  <label class="time-field">
+                    <span>{{ lang.t('employee.from') }}</span>
+                    <select
+                      class="emp-input"
+                      [disabled]="day.isPast"
+                      [value]="shiftOf(day.str)!.start"
+                      (change)="setTime(day.str, 'start', $any($event.target).value)"
+                    >
+                      @for (t of timeOptions; track t) {
+                        <option [value]="t" [selected]="shiftOf(day.str)!.start === t">{{ t }}</option>
+                      }
+                    </select>
+                  </label>
+                  <label class="time-field">
+                    <span>{{ lang.t('employee.to') }}</span>
+                    <select
+                      class="emp-input"
+                      [disabled]="day.isPast"
+                      [value]="shiftOf(day.str)!.end"
+                      (change)="setTime(day.str, 'end', $any($event.target).value)"
+                    >
+                      @for (t of endOptionsFor(day.str); track t) {
+                        <option [value]="t" [selected]="shiftOf(day.str)!.end === t">{{ t }}</option>
+                      }
+                    </select>
+                  </label>
+                </div>
+              }
+            </div>
+            }
+          </div>
+        }
+
+        @if (timeError()) {
+          <p class="emp-error">{{ lang.t('employee.timeError') }}</p>
+        }
+        @if (saved()) {
+          <p class="emp-saved">✓ {{ lang.t('employee.saved') }}</p>
+        }
+
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" (click)="save()">
+            {{ lang.t('employee.save') }}
+          </button>
+          <button type="button" class="btn btn-ghost" (click)="resetDefaults()">
+            {{ lang.t('employee.reset') }}
+          </button>
+        </div>
+        }
+
+        <!-- Change password (OTP via WhatsApp) -->
+        <div class="pw-card">
+          <h2 class="panel-title">{{ lang.t('employee.password.title') }}</h2>
+
+          @if (!pwOpen()) {
+            <button type="button" class="btn btn-ghost" (click)="openPw()">
+              {{ lang.t('employee.password.change') }}
+            </button>
+          } @else {
+            @if (pwDone()) {
+              <p class="emp-saved">✓ {{ lang.t('employee.password.done') }}</p>
+              <div class="panel-actions" style="margin-top: 1rem">
+                <button type="button" class="btn btn-ghost" (click)="closePw()">
+                  {{ lang.t('employee.password.close') }}
+                </button>
+              </div>
+            } @else if (otp.step() !== 'verified') {
+              @if (otp.step() === 'idle') {
+                <p class="section-sub">{{ lang.t('booking.verify.sub') }}</p>
+                <div class="pw-row">
+                  <div class="field" style="flex: 1; margin-top: 0">
+                    <label>{{ lang.t('employee.password.phone') }}</label>
+                    <input
+                      class="emp-input"
+                      type="tel"
+                      [value]="pwContact()"
+                      (input)="pwContact.set($any($event.target).value)"
+                      (keydown.enter)="sendPwCode()"
+                    />
+                  </div>
+                  <button type="button" class="btn btn-primary" (click)="sendPwCode()">
+                    {{ lang.t('booking.verify.send') }}
+                  </button>
+                </div>
+              } @else {
+                <p class="pw-sent">
+                  {{ lang.t('booking.verify.sentTo') }} <strong>{{ otp.contact() }}</strong>
+                </p>
+                <div class="pw-row">
+                  <div class="field" style="flex: 1; margin-top: 0">
+                    <label>{{ lang.t('booking.verify.code') }}</label>
+                    <input
+                      class="emp-input"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="6"
+                      [value]="pwCode()"
+                      (input)="pwCode.set($any($event.target).value)"
+                      (keydown.enter)="verifyPwCode()"
+                    />
+                  </div>
+                  <button type="button" class="btn btn-primary" (click)="verifyPwCode()">
+                    {{ lang.t('booking.verify.verify') }}
+                  </button>
+                </div>
+                <div class="pw-links">
+                  <button type="button" class="link-btn" (click)="resendPwCode()">
+                    {{ lang.t('booking.verify.resend') }}
+                  </button>
+                  <button type="button" class="link-btn" (click)="openPw()">
+                    {{ lang.t('booking.verify.change') }}
+                  </button>
+                </div>
+                <p class="emp-hint" style="text-align: left">{{ lang.t('booking.verify.demo', { code: otp.devCode() }) }}</p>
+              }
+              @if (otp.error()) {
+                <p class="emp-error">{{ lang.t('booking.verify.invalid') }}</p>
+              }
+            } @else {
+              <p class="pw-sent">✓ {{ lang.t('booking.verify.verified') }} — {{ otp.contact() }}</p>
+              <div class="pw-row">
+                <div class="field" style="flex: 1; margin-top: 0">
+                  <label>{{ lang.t('employee.password.new') }}</label>
+                  <input
+                    class="emp-input"
+                    type="password"
+                    [value]="pwNew()"
+                    (input)="pwNew.set($any($event.target).value)"
+                  />
+                </div>
+                <div class="field" style="flex: 1; margin-top: 0">
+                  <label>{{ lang.t('employee.password.confirm') }}</label>
+                  <input
+                    class="emp-input"
+                    type="password"
+                    [value]="pwConfirm()"
+                    (input)="pwConfirm.set($any($event.target).value)"
+                    (keydown.enter)="savePw()"
+                  />
+                </div>
+              </div>
+              @if (pwError()) {
+                <p class="emp-error">{{ lang.t('employee.password.mismatch') }}</p>
+              }
+              <div class="panel-actions" style="margin-top: 1rem">
+                <button type="button" class="btn btn-primary" (click)="savePw()">
+                  {{ lang.t('employee.password.save') }}
+                </button>
+                <button type="button" class="btn btn-ghost" (click)="closePw()">
+                  {{ lang.t('employee.password.cancel') }}
+                </button>
+              </div>
+            }
+          }
+        </div>
+
+        <p class="emp-note">{{ lang.t('employee.note') }}</p>
+      </div>
+    }
+  </div>
+</section>

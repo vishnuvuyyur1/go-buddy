@@ -15,10 +15,10 @@ export class LegalComponent {
 
   private readonly route = inject(ActivatedRoute);
 
-  // 'polityka-prywatnosci' -> privacy, 'regulamin' -> terms
+  // 'privacy' | 'terms' from the :doc route param
   protected readonly doc = toSignal(
     this.route.paramMap.pipe(
-      map((p) => (p.get('doc') === 'regulamin' ? 'terms' : 'privacy') as 'privacy' | 'terms')
+      map((p) => (p.get('doc') === 'terms' ? 'terms' : 'privacy') as 'privacy' | 'terms')
     )
   );
 

@@ -6,45 +6,118 @@
       <p class="section-sub">{{ lang.t('schedule.subtitle') }}</p>
     </div>
 
-    <div class="schedule-wrap">
-      <table class="schedule-table">
-        <thead>
-          <tr>
-            <th class="angel-col">Aniołki</th>
-            @for (d of days(); track d.index) {
-              <th [class.today-col]="d.isToday">
-                {{ d.label }}
-                @if (d.isToday) {
-                  <span class="today-badge">{{ lang.t('schedule.today') }}</span>
-                }
-              </th>
+    <!-- Pick a date & time -->
+    <div class="pick-block">
+      <h2 class="pick-title">{{ lang.t('schedule.pick.title') }}</h2>
+      <p class="pick-sub">{{ lang.t('schedule.pick.sub') }}</p>
+
+      <div class="date-strip">
+        @for (d of dates; track d.str) {
+          <button
+            type="button"
+            class="date-chip"
+            [class.selected]="selected() === d.str"
+            [disabled]="d.isPast"
+            (click)="selectDate(d.str)"
+          >
+            <span class="chip-day">{{ dayName(d.weekdayIdx) }}</span>
+            <span class="chip-num">{{ d.dayNum }}</span>
+            <span class="chip-month">{{ d.monthNum < 10 ? '0' : '' }}{{ d.monthNum }}</span>
+            @if (d.isToday) {
+              <span class="chip-today">{{ lang.t('schedule.today') }}</span>
             }
-          </tr>
-        </thead>
-        <tbody>
-          @for (angel of angels; track angel.id) {
+          </button>
+        }
+      </div>
+
+      @if (dayAngels().length === 0) {
+        <p class="no-angels">{{ lang.t('schedule.off') }}</p>
+      } @else {
+        <div class="day-angels">
+          @for (item of dayAngels(); track item.angel.id) {
+            <div class="day-angel-card">
+              <div class="day-angel-head">
+                @if (item.angel.staffOnly) {
+                  <span class="day-angel-name">
+                    <span class="angel-avatar" [style.background]="item.angel.photo"></span>
+                    {{ item.angel.name }}
+                  </span>
+                } @else {
+                  <a [routerLink]="['/angels', item.angel.id]" class="day-angel-name">
+                    <span class="angel-avatar" [style.background]="item.angel.photo"></span>
+                    {{ item.angel.name }}
+                  </a>
+                }
+                <span class="day-shift">{{ item.shift.start }}–{{ item.shift.end }}</span>
+              </div>
+              <div class="slot-grid">
+                @for (t of item.slots; track t) {
+                  <a
+                    class="slot-link"
+                    [routerLink]="['/booking']"
+                    [queryParams]="{ angel: item.angel.id, date: selected(), time: t }"
+                  >
+                    {{ t }}
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Weekly overview tables: current week + next week -->
+    @for (group of weekGroups(); track group.week) {
+      <h2 class="week-heading">{{ lang.t(group.week === 0 ? 'schedule.week.this' : 'schedule.week.next') }}</h2>
+      <div class="schedule-wrap">
+        <table class="schedule-table">
+          <thead>
             <tr>
-              <td class="angel-col">
-                <a [routerLink]="['/aniolki', angel.id]" class="angel-link">
-                  <span class="angel-avatar" [style.background]="angel.photo"></span>
-                  {{ angel.name }}
-                </a>
-              </td>
-              @for (d of days(); track d.index) {
-                <td [class.today-col]="d.isToday">
-                  @if (shiftFor(angel.id, d.index); as shift) {
-                    <span class="shift">
-                      {{ shift.start }}–{{ shift.end }}
-                    </span>
-                  } @else {
-                    <span class="off">{{ lang.t('schedule.off') }}</span>
+              <th class="angel-col">Aniołki</th>
+              @for (d of group.days; track d.index) {
+                <th [class.today-col]="d.isToday" [class.past-col]="d.isPast">
+                  <span class="th-day">{{ d.label }}</span>
+                  <span class="th-date">{{ d.dayNum < 10 ? '0' : '' }}{{ d.dayNum }}.{{ d.monthNum < 10 ? '0' : '' }}{{ d.monthNum }}</span>
+                  @if (d.isToday) {
+                    <span class="today-badge">{{ lang.t('schedule.today') }}</span>
                   }
-                </td>
+                </th>
               }
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            @for (angel of angels(); track angel.id) {
+              <tr>
+                <td class="angel-col">
+                  @if (angel.staffOnly) {
+                    <span class="angel-link">
+                      <span class="angel-avatar" [style.background]="angel.photo"></span>
+                      {{ angel.name }}
+                    </span>
+                  } @else {
+                    <a [routerLink]="['/angels', angel.id]" class="angel-link">
+                      <span class="angel-avatar" [style.background]="angel.photo"></span>
+                      {{ angel.name }}
+                    </a>
+                  }
+                </td>
+                @for (d of group.days; track d.index) {
+                  <td [class.today-col]="d.isToday" [class.past-col]="d.isPast">
+                    @if (shiftFor(angel.id, d.str); as shift) {
+                      <span class="shift">
+                        {{ shift.start }}–{{ shift.end }}
+                      </span>
+                    } @else {
+                      <span class="off">{{ lang.t('schedule.off') }}</span>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
   </div>
 </section>
